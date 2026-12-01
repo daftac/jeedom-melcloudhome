@@ -1,0 +1,20 @@
+{
+  "id": "melcloudhome",
+  "name": "MelcloudHome",
+  "description": "MelcloudHome est la nouvelle version de connexion aux équipements de la marque Mitsubishi Electric. Pour le moment, le plugin a été validé avec la carte adaptateur MAC-597, mais il pourrait également fonctionner avec d'autres cartes.",
+  "licence": "Proprietary (with MIT-licensed dependencies: see NOTICE.txt & LICENSES/)",
+  "author": "Daftac",
+  "require": "4.4",
+  "version": "1.0",
+  "category": "wellness",
+  "hasOwnDeamon": true,
+  "hasJS": true,
+  "issue": "",
+  "editor": "DAFTEC",
+  "language": [
+    "fr_FR",
+    "en_US"
+  ],
+  "documentation": "",
+  "changelog": ""
+}

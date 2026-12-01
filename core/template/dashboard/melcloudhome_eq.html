@@ -1,0 +1,579 @@
+<div class="eqLogic eqLogic-widget allowResize" style="min-width:340px;width:#width#;height:#height#;#style#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#">
+  <style>
+    .eqLogic[data-eqLogic_id="#id#"] .mh-raw-cmds .cmd {
+      display: none !important;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-card {
+      padding: 8px 10px 10px;
+      color: #e6e9ec;
+      font-size: 12px;
+      background: rgba(28, 31, 35, 0.72);
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-metrics-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-around;
+      gap: 6px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-metric-box {
+      flex: 1;
+      min-width: 56px;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-metric-label {
+      font-size: 11px;
+      color: #c7cdd3;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-metric-val {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #f1f3f5;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-metric-unit {
+      font-size: 11px;
+      font-weight: 400;
+      color: #b8c0c8;
+      margin-left: 2px;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-bool-ok {
+      color: #7cc41a;
+      font-size: 22px;
+      line-height: 1.15;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-bool-ko {
+      color: #c92a42;
+      font-size: 22px;
+      line-height: 1.15;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-mid-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 10px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-settemp-ctrl {
+      display: inline-flex;
+      align-items: center;
+      background: #3a3e42;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 4px;
+      overflow: hidden;
+      height: 30px;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-settemp-btn {
+      width: 28px;
+      height: 30px;
+      border: none;
+      background: #454a50;
+      color: #f1f3f5;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-settemp-btn:hover {
+      background: #555b62;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-settemp-val {
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e6e9ec;
+      white-space: nowrap;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-selects-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-select-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-select-line span {
+      color: #c7cdd3;
+      white-space: nowrap;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-select-line select {
+      height: 28px;
+      padding: 2px 6px;
+      font-size: 12px;
+      background: #2b2f33;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 4px;
+      max-width: 170px;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #f1f3f5;
+      background: #3a3e42;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-refresh-btn:hover {
+      background: #4e545a;
+    }
+    .eqLogic[data-eqLogic_id="#id#"] .mh-refresh-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+  </style>
+  <div class="widget-name" style="font-weight:bold;background-color:#background-color# !important;color:#color# !important;">
+    <span class="reportModeVisible">#name_display# <span class="object_name">#object_name#</span></span>
+    <a href="#eqLink#" class="reportModeHidden" style="color:#color# !important;">#name_display# <span class="object_name">#object_name#</span></a>
+  </div>
+  <div class="mh-card">
+    <div class="mh-metrics-row">
+      <div class="mh-metric-box">
+        <div class="mh-metric-label">Connecté</div>
+        <div class="mh-is-alive mh-bool-ko" title="Connecté"><i class="fas fa-times"></i></div>
+      </div>
+      <div class="mh-metric-box">
+        <div class="mh-metric-label">RSSI</div>
+        <div class="mh-metric-val"><span class="mh-rssi">-</span><span class="mh-metric-unit">dBm</span></div>
+      </div>
+      <div class="mh-metric-box">
+        <div class="mh-metric-label">Etat</div>
+        <div class="mh-state-icon mh-bool-ko" title="Etat"><i class="fas fa-times"></i></div>
+      </div>
+      <div class="mh-metric-box">
+        <div class="mh-metric-label">Temperature</div>
+        <div class="mh-metric-val"><span class="mh-room-temp">-</span><span class="mh-metric-unit">°C</span></div>
+      </div>
+    </div>
+
+    <div class="mh-mid-row" style="flex-direction:column;gap:6px;">
+      <div class="mh-metric-box" style="width:100%;">
+        <div class="mh-metric-label">Consigne</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;">
+          <div class="mh-settemp-ctrl">
+            <button type="button" class="mh-settemp-btn mh-temp-minus" title="Diminuer la consigne">-</button>
+            <span class="mh-settemp-val mh-set-temp-display">21 °C</span>
+            <button type="button" class="mh-settemp-btn mh-temp-plus" title="Augmenter la consigne">+</button>
+          </div>
+          <input type="range" class="mh-cursor-slider" min="16" max="30" step="0.5" value="21" style="width:110px;accent-color:#5cb85c;cursor:pointer;" title="Consigne (16°C - 30°C, pas 1°C)">
+        </div>
+      </div>
+    </div>
+
+    <div class="mh-selects-row">
+      <div class="mh-select-line">
+        <span>Mode</span>
+        <select class="mh-select-mode form-control input-sm">
+          <option value="Automatic">Auto</option>
+          <option value="Cool">Froid</option>
+          <option value="Heat">Chaud</option>
+          <option value="Dry">Déshumidification</option>
+          <option value="Fan">Ventilation</option>
+        </select>
+      </div>
+      <div class="mh-select-line">
+        <span>Ventilation</span>
+        <select class="mh-select-fan form-control input-sm">
+          <option value="Auto">Auto</option>
+          <option value="Off">Silencieux</option>
+          <option value="One">Vitesse 1</option>
+          <option value="Two">Vitesse 2</option>
+          <option value="Three">Vitesse 3</option>
+          <option value="Four">Vitesse 4</option>
+          <option value="Five">Vitesse 5</option>
+        </select>
+      </div>
+      <div class="mh-select-line">
+        <span>Volet horizontal</span>
+        <select class="mh-select-vane-h form-control input-sm">
+          <option value="Auto">Auto</option>
+          <option value="Swing">Balayage</option>
+          <option value="Left">Gauche</option>
+          <option value="LeftCentre">Centre gauche</option>
+          <option value="Centre">Centre</option>
+          <option value="RightCentre">Centre droit</option>
+          <option value="Right">Droite</option>
+        </select>
+      </div>
+      <div class="mh-select-line">
+        <span>Volet vertical</span>
+        <select class="mh-select-vane-v form-control input-sm">
+          <option value="Auto">Auto</option>
+          <option value="Swing">Balayage</option>
+          <option value="One">Position 1</option>
+          <option value="Two">Position 2</option>
+          <option value="Three">Position 3</option>
+          <option value="Four">Position 4</option>
+          <option value="Five">Position 5</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mh-footer-row">
+      <button type="button" class="mh-refresh-btn" title="Rafraîchir les valeurs depuis l'unité">
+        <i class="fas fa-sync-alt"></i>
+        <span>Rafraichir</span>
+      </button>
+    </div>
+  </div>
+  <div class="mh-raw-cmds">#cmd#</div>
+</div>
+<script>
+(function() {
+  var eqId = '#id#';
+  var $eq = $('.eqLogic[data-eqLogic_id="' + eqId + '"]');
+  if (!$eq.length) return;
+
+  function normVal(v) {
+    return String(v || '').trim().toLowerCase();
+  }
+
+  function parseValidTemp(raw) {
+    if (raw === null || raw === undefined) return NaN;
+    var cleaned = String(raw).replace(/°C/gi, '').replace(/,/g, '.').trim();
+    if (cleaned === '' || cleaned.toLowerCase() === 'nan' || cleaned.toLowerCase() === 'aucun') {
+      return NaN;
+    }
+    var n = parseFloat(cleaned);
+    if (isNaN(n) || n <= 0 || n < 16 || n > 30) return NaN;
+    return Math.round(n * 2) / 2;
+  }
+
+  function formatTemp(val) {
+    var n = parseValidTemp(val);
+    if (isNaN(n)) return '21 °C';
+    return (Number.isInteger(n) ? String(n) : String(n).replace('.', ',')) + ' °C';
+  }
+
+  function isTruthy(v) {
+    var n = normVal(v);
+    return n === '1' || n === 'true' || n === 'on' || n === 'yes' || n === 'ok';
+  }
+
+  function setBoolIcon($el, ok) {
+    $el.toggleClass('mh-bool-ok', !!ok).toggleClass('mh-bool-ko', !ok);
+    $el.html(ok ? '<i class="fas fa-check"></i>' : '<i class="fas fa-times"></i>');
+  }
+
+  function matchSelectOption($sel, val, fallbackVal) {
+    var prevVal = String($sel.val() || '').trim();
+    var target = normVal(val);
+    var modeMap = { 'auto': 'automatic' };
+    var fanMap = { '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '0': 'off', 'silent': 'off', 'silencieux': 'off' };
+    var vaneMap = { 'balayage': 'swing', 'centre gauche': 'leftcentre', 'centre droit': 'rightcentre', 'gauche': 'left', 'droite': 'right', 'position 1': 'one', 'position 2': 'two', 'position 3': 'three', 'position 4': 'four', 'position 5': 'five' };
+    if (modeMap[target]) target = modeMap[target];
+    if (fanMap[target]) target = fanMap[target];
+    if (vaneMap[target]) target = vaneMap[target];
+    var matched = false;
+    if (target && target !== 'aucun' && target !== 'none') {
+      $sel.find('option').each(function() {
+        var optVal = normVal($(this).val());
+        var optTxt = normVal($(this).text());
+        if (optVal === target || optTxt === target || optVal.indexOf(target) === 0 || target.indexOf(optVal) === 0) {
+          $sel.val($(this).val());
+          matched = true;
+          return false;
+        }
+      });
+    }
+    if (!matched) {
+      if (prevVal !== '') {
+        $sel.val(prevVal);
+      } else if (fallbackVal) {
+        $sel.val(fallbackVal);
+      }
+    }
+    return matched;
+  }
+
+  function getCmdElement(logicalId) {
+    var $found = null;
+    $eq.find('.cmd').each(function() {
+      if ($(this).data('cmd_logicalId') === logicalId) {
+        $found = $(this);
+        return false;
+      }
+    });
+    return $found;
+  }
+
+  function readCmdState(logicalId) {
+    var $c = getCmdElement(logicalId);
+    if (!$c || !$c.length) return '';
+    var txt = $c.find('.state').first().text().trim();
+    if (txt !== '' && txt !== '-' && txt.toLowerCase() !== 'nan' && txt.toLowerCase() !== 'aucun') return txt;
+    var attrVal = String($c.attr('data-state') || '').trim();
+    if (attrVal !== '' && attrVal !== '-' && attrVal.toLowerCase() !== 'nan' && attrVal.toLowerCase() !== 'aucun') return attrVal;
+    return '';
+  }
+
+  function getCurrentSetpointValue() {
+    var fromDisplay = parseValidTemp($eq.find('.mh-set-temp-display').text());
+    if (!isNaN(fromDisplay)) return fromDisplay;
+    var fromInfo = parseValidTemp(readCmdState('set_temp'));
+    if (!isNaN(fromInfo)) return fromInfo;
+    var fromCmd = parseValidTemp(readCmdState('set_temp_cmd'));
+    if (!isNaN(fromCmd)) return fromCmd;
+    return 21;
+  }
+
+  function enforceSliderStepHalf($cmdEl, val) {
+    var clamped = parseValidTemp(val);
+    var $cursor = $eq.find('.mh-cursor-slider');
+    if ($cursor.length) {
+      $cursor.attr({ min: '16', max: '30', step: '0.5' });
+      if (!isNaN(clamped)) {
+        $cursor.val(clamped);
+      }
+    }
+    if (!$cmdEl || !$cmdEl.length) return;
+    $cmdEl.find('input[type="range"], input[type="number"], input.slider').each(function() {
+      $(this).attr({ min: '16', max: '30', step: '0.5' });
+      if (!isNaN(clamped)) {
+        $(this).val(clamped);
+      }
+    });
+  }
+
+  function sendSetpoint(newTemp) {
+    var clamped = parseValidTemp(newTemp);
+    if (isNaN(clamped)) return;
+    var prevTemp = getCurrentSetpointValue();
+    var $sliderCmd = getCmdElement('set_temp_cmd');
+    if ($sliderCmd && $sliderCmd.data('cmd_id')) {
+      jeedom.cmd.execute({
+        id: $sliderCmd.data('cmd_id'),
+        value: { slider: clamped }
+      });
+      return;
+    }
+    var $stepCmd = getCmdElement(clamped > prevTemp ? 'temp_plus' : 'temp_minus');
+    if ($stepCmd && $stepCmd.data('cmd_id')) {
+      jeedom.cmd.execute({ id: $stepCmd.data('cmd_id') });
+    }
+  }
+
+  function refreshCard() {
+    console.debug('[MelcloudHome UI][eq=' + eqId + '] refreshCard() — set_temp=' + readCmdState('set_temp') + ' set_temp_cmd=' + readCmdState('set_temp_cmd') + ' mode=' + readCmdState('operation_mode') + ' fan=' + readCmdState('set_fan_speed'));
+    var aliveRaw = readCmdState('is_alive');
+    if (aliveRaw === '') {
+      aliveRaw = readCmdState('ext_is_connected');
+    }
+    setBoolIcon($eq.find('.mh-is-alive'), isTruthy(aliveRaw));
+
+    var rssiRaw = readCmdState('rssi');
+    if (rssiRaw === '') {
+      rssiRaw = readCmdState('ext_rssi');
+    }
+    var rssiClean = rssiRaw.replace(/\s*dBm$/i, '').trim();
+    $eq.find('.mh-rssi').text(rssiClean !== '' ? rssiClean : '-');
+
+    var pVal = readCmdState('power_state');
+    var isOn = isTruthy(pVal);
+    setBoolIcon($eq.find('.mh-state-icon'), isOn);
+
+    var roomRaw = parseFloat(String(readCmdState('room_temp')).replace(',', '.'));
+    if (!isNaN(roomRaw) && roomRaw > 0) {
+      $eq.find('.mh-room-temp').text(String(Math.round(roomRaw * 2) / 2));
+    }
+
+    var infoVal = parseValidTemp(readCmdState('set_temp'));
+    var cmdVal = parseValidTemp(readCmdState('set_temp_cmd'));
+    var consigneNum;
+    if (!isNaN(infoVal)) {
+      consigneNum = infoVal;
+    } else if (!isNaN(cmdVal)) {
+      consigneNum = cmdVal;
+    } else {
+      var dispVal = parseValidTemp($eq.find('.mh-set-temp-display').text());
+      consigneNum = !isNaN(dispVal) ? dispVal : 21;
+    }
+    $eq.find('.mh-set-temp-display').text(formatTemp(consigneNum));
+    enforceSliderStepHalf(getCmdElement('set_temp_cmd'), consigneNum);
+
+    var modeVal = readCmdState('operation_mode');
+    if (modeVal !== '') {
+      matchSelectOption($eq.find('.mh-select-mode'), modeVal, 'Automatic');
+    }
+
+    var fanVal = readCmdState('set_fan_speed');
+    if (fanVal === '') {
+      fanVal = readCmdState('actual_fan_speed');
+    }
+    if (fanVal !== '') {
+      matchSelectOption($eq.find('.mh-select-fan'), fanVal, 'Auto');
+    }
+
+    var vhVal = readCmdState('vane_horizontal_direction');
+    if (vhVal !== '') {
+      matchSelectOption($eq.find('.mh-select-vane-h'), vhVal, 'Auto');
+    }
+
+    var vvVal = readCmdState('vane_vertical_direction');
+    if (vvVal !== '') {
+      matchSelectOption($eq.find('.mh-select-vane-v'), vvVal, 'Auto');
+    }
+  }
+
+  function triggerRefresh() {
+    var $btn = $eq.find('.mh-refresh-btn');
+    var $icon = $btn.find('i');
+    $btn.prop('disabled', true);
+    $icon.addClass('fa-spin');
+
+    var $refreshCmd = getCmdElement('refresh');
+    var doneFn = function() {
+      setTimeout(function() {
+        refreshCard();
+        $btn.prop('disabled', false);
+        $icon.removeClass('fa-spin');
+      }, 250);
+    };
+
+    if ($refreshCmd && $refreshCmd.data('cmd_id')) {
+      try {
+        jeedom.cmd.execute({
+          id: $refreshCmd.data('cmd_id'),
+          success: doneFn,
+          error: doneFn
+        });
+      } catch (e) {
+        refreshCard();
+        $btn.prop('disabled', false);
+        $icon.removeClass('fa-spin');
+      }
+      return;
+    }
+
+    $.ajax({
+      type: 'POST',
+      url: 'plugins/melcloudhome/core/ajax/melcloudhome.ajax.php',
+      data: { action: 'refreshEq', eqLogic_id: eqId },
+      dataType: 'json',
+      complete: doneFn
+    });
+  }
+
+  $eq.find('.mh-refresh-btn').off('click').on('click', function() {
+    triggerRefresh();
+  });
+
+  $eq.find('.mh-temp-minus').off('click').on('click', function() {
+    var target = getCurrentSetpointValue() - 0.5;
+    console.debug('[MelcloudHome UI][eq=' + eqId + '] Clic bouton -0.5 -> cible=' + target);
+    sendSetpoint(target);
+  });
+
+  $eq.find('.mh-temp-plus').off('click').on('click', function() {
+    var target = getCurrentSetpointValue() + 0.5;
+    console.debug('[MelcloudHome UI][eq=' + eqId + '] Clic bouton +0.5 -> cible=' + target);
+    sendSetpoint(target);
+  });
+
+  $eq.find('.mh-cursor-slider').off('input change').on('input change', function(ev) {
+    var parsed = parseValidTemp($(this).val());
+    var v = isNaN(parsed) ? getCurrentSetpointValue() : parsed;
+    $eq.find('.mh-set-temp-display').text(formatTemp(v));
+    if (ev && ev.type === 'change') {
+      sendSetpoint(v);
+    }
+  });
+
+  $eq.find('.mh-select-mode').off('change').on('change', function() {
+    console.debug('[MelcloudHome UI][eq=' + eqId + '] Changement select Mode -> val=' + $(this).val());
+    var val = $(this).val();
+    if (!val) {
+      matchSelectOption($(this), readCmdState('operation_mode'), 'Automatic');
+      return;
+    }
+    var $target = getCmdElement('set_operation_mode_cmd');
+    if ($target && $target.data('cmd_id')) {
+      jeedom.cmd.execute({ id: $target.data('cmd_id'), value: { select: val } });
+    }
+  });
+
+  $eq.find('.mh-select-fan').off('change').on('change', function() {
+    console.debug('[MelcloudHome UI][eq=' + eqId + '] Changement select Ventilation -> val=' + $(this).val());
+    var val = $(this).val();
+    if (!val) {
+      matchSelectOption($(this), readCmdState('set_fan_speed'), 'Auto');
+      return;
+    }
+    var $target = getCmdElement('set_fan_speed_cmd');
+    if ($target && $target.data('cmd_id')) {
+      jeedom.cmd.execute({ id: $target.data('cmd_id'), value: { select: val } });
+    }
+  });
+
+  $eq.find('.mh-select-vane-h').off('change').on('change', function() {
+    var val = $(this).val();
+    if (!val) {
+      matchSelectOption($(this), readCmdState('vane_horizontal_direction'), 'Auto');
+      return;
+    }
+    var $target = getCmdElement('set_vane_horizontal_cmd');
+    if ($target && $target.data('cmd_id')) {
+      jeedom.cmd.execute({ id: $target.data('cmd_id'), value: { select: val } });
+    }
+  });
+
+  $eq.find('.mh-select-vane-v').off('change').on('change', function() {
+    var val = $(this).val();
+    if (!val) {
+      matchSelectOption($(this), readCmdState('vane_vertical_direction'), 'Auto');
+      return;
+    }
+    var $target = getCmdElement('set_vane_vertical_cmd');
+    if ($target && $target.data('cmd_id')) {
+      jeedom.cmd.execute({ id: $target.data('cmd_id'), value: { select: val } });
+    }
+  });
+
+  var refreshTimer = null;
+  function scheduleRefreshCard() {
+    if (refreshTimer) clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(refreshCard, 120);
+  }
+
+  $eq.find('.cmd').each(function() {
+    var cmdId = $(this).data('cmd_id');
+    if (!cmdId) return;
+    if (jeedom.cmd.update[cmdId] && jeedom.cmd.update[cmdId]._mhWrapped) return;
+    var prevUpdate = jeedom.cmd.update[cmdId];
+    var wrapped = function(_options) {
+      if (typeof prevUpdate === 'function') {
+        prevUpdate(_options);
+      }
+      scheduleRefreshCard();
+    };
+    wrapped._mhWrapped = true;
+    jeedom.cmd.update[cmdId] = wrapped;
+  });
+
+  refreshCard();
+})();
+</script>

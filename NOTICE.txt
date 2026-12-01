@@ -1,0 +1,13 @@
+Third-Party Licenses and Trademark Notice
+
+1. aiomelcloudhome
+   - Author / Copyright: Copyright (c) 2026 Erwin Douna
+   - License: MIT License (see LICENSES/aiomelcloudhome-MIT.txt)
+   - Upstream project: https://github.com/erwindouna/aiomelcloudhome / https://pypi.org/project/aiomelcloudhome/
+
+2. Trademark Notice
+   - MelcloudHome is an independent Jeedom plugin for controlling compatible residential HVAC /
+     heat-pump equipment via third-party cloud APIs.
+   - Any third-party product, service, or brand names referenced in compatibility notes belong
+     to their respective owners. This plugin is not affiliated with, endorsed by, or sponsored
+     by third-party HVAC manufacturers or cloud service providers.
